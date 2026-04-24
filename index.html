@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ru"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Федерация Полиатлона | Кинетическая Точность</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800;900&amp;family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-dim": "#d53d18",
+                        "surface-container": "#171a1c",
+                        "secondary": "#00eefc",
+                        "background": "#0c0e10",
+                        "secondary-container": "#006970",
+                        "primary": "#ff8d8d",
+                        "inverse-surface": "#f9f9fc",
+                        "on-surface-variant": "#aaabad",
+                        "secondary-fixed-dim": "#00deec",
+                        "tertiary-container": "#bc8df9",
+                        "surface-container-low": "#111416",
+                        "on-primary-fixed": "#000000",
+                        "error": "#ff7351",
+                        "tertiary-fixed": "#c89dff",
+                        "primary-dim": "#e90036",
+                        "primary-fixed": "#ff7578",
+                        "surface-variant": "#232629",
+                        "tertiary-dim": "#b688f3",
+                        "on-tertiary-fixed-variant": "#4d1d86",
+                        "surface-tint": "#ff8d8d",
+                        "secondary-dim": "#00deec",
+                        "on-background": "#eeedf0",
+                        "surface": "#0c0e10",
+                        "on-secondary-fixed": "#003f43",
+                        "secondary-fixed": "#00eefc",
+                        "on-secondary": "#005359",
+                        "surface-dim": "#0c0e10",
+                        "on-tertiary": "#430f7c",
+                        "surface-container-highest": "#232629",
+                        "on-primary-container": "#4e000b",
+                        "outline-variant": "#46484a",
+                        "on-primary-fixed-variant": "#600010",
+                        "inverse-primary": "#c0002b",
+                        "on-error": "#450900",
+                        "outline": "#747578",
+                        "primary-container": "#ff7578",
+                        "on-tertiary-fixed": "#24004c",
+                        "on-surface": "#eeedf0",
+                        "surface-container-high": "#1d2023",
+                        "primary-fixed-dim": "#ff5961",
+                        "error-container": "#b92902",
+                        "on-tertiary-container": "#36006c",
+                        "on-secondary-fixed-variant": "#005e64",
+                        "surface-container-lowest": "#000000",
+                        "inverse-on-surface": "#545557",
+                        "tertiary-fixed-dim": "#bc8df9",
+                        "on-primary": "#640011",
+                        "on-error-container": "#ffd2c8",
+                        "on-secondary-container": "#e3fdff",
+                        "tertiary": "#c89dff",
+                        "surface-bright": "#292c30"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "display": ["Space Grotesk"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .kinetic-skew {
+            clip-path: polygon(0 0, 100% 0, 95% 100%, 0% 100%);
+        }
+        .kinetic-skew-reverse {
+            clip-path: polygon(5% 0, 100% 0, 100% 100%, 0% 100%);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-zinc-950/70 backdrop-blur-xl shadow-[0_8px_32px_rgba(255,0,60,0.1)]">
+<nav class="flex justify-between items-center py-6 px-8 max-w-screen-2xl mx-auto">
+<div class="text-2xl font-black italic tracking-tighter text-white font-['Space_Grotesk'] uppercase">
+                ФЕДЕРАЦИЯ ПОЛИАТЛОНА
+            </div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-red-500 font-black border-b-2 border-red-600 pb-1 font-['Space_Grotesk'] tracking-tight uppercase" href="#">Дисциплины</a>
+<a class="text-zinc-400 font-medium hover:text-white transition-colors font-['Space_Grotesk'] tracking-tight uppercase hover:bg-zinc-800/50" href="#">События</a>
+<a class="text-zinc-400 font-medium hover:text-white transition-colors font-['Space_Grotesk'] tracking-tight uppercase hover:bg-zinc-800/50" href="#">Тренеры</a>
+<a class="text-zinc-400 font-medium hover:text-white transition-colors font-['Space_Grotesk'] tracking-tight uppercase hover:bg-zinc-800/50" href="#">Подготовка</a>
+<a class="text-zinc-400 font-medium hover:text-white transition-colors font-['Space_Grotesk'] tracking-tight uppercase hover:bg-zinc-800/50" href="#">Членство</a>
+</div>
+<button class="bg-primary-container text-on-primary-container px-6 py-2 font-['Space_Grotesk'] font-bold tracking-tight uppercase scale-95 active:scale-90 transition-transform">
+                ВСТУПИТЬ
+            </button>
+</nav>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="Спортсмены на соревновании" class="w-full h-full object-cover opacity-40 mix-blend-luminosity grayscale" data-alt="Intense close-up of professional athletes in motion, high contrast cinematic lighting with deep shadows and sharp sweat glisten" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfAx67fbaWyUu4eJ0KFvbBpdxOYj_KaFucKM4iKGdqKphrdg8fpxTieYCkzmF6LFDH_tX-Gx-pHZMAeN91us-sFqDYHRwLbbYPb1WTF-0h3wsfAsQqIdhUurToQDDv5Le5UafsBSRhex5gVcs__nFCFBf8MO2miFG8CkpjgayYW0_NfOK7j3WO6wcVwMliL0qeU9Rkp3HNdnjYbEIhe55jn9mD6pMpO0-1KbCyo3DWIfc7a22Qd14AQ4lcopR5Qk-MsmJAxSYgdA6Q"/>
+<div class="absolute inset-0 bg-gradient-to-r from-surface via-surface/80 to-transparent"></div>
+</div>
+<div class="relative z-10 max-w-screen-2xl mx-auto px-8 w-full">
+<div class="max-w-4xl">
+<h1 class="font-display text-7xl md:text-9xl font-black tracking-tighter uppercase leading-[0.85] mb-8 italic">
+                        ПОЛИАТЛОН:<br/>
+<span class="text-primary-fixed">ГРАНЬ</span><br/>
+                        ВОЗМОЖНОСТЕЙ
+                    </h1>
+<p class="font-body text-xl md:text-2xl text-on-surface-variant max-w-2xl mb-12 border-l-4 border-secondary pl-6">
+                        Определение многоборного превосходства. Пять арен, один дух. Испытай слияние выносливости и смертоносной точности.
+                    </p>
+<div class="flex flex-wrap gap-6">
+<button class="bg-gradient-to-r from-primary to-primary-container text-on-primary px-10 py-4 font-label font-bold tracking-widest uppercase rounded-lg shadow-lg shadow-primary/20 hover:scale-105 transition-transform">
+                            Начать тренировки
+                        </button>
+<button class="border-2 border-secondary/20 text-secondary px-10 py-4 font-label font-bold tracking-widest uppercase rounded-lg hover:bg-secondary/10 transition-colors">
+                            Вступить в федерацию
+                        </button>
+</div>
+</div>
+</div>
+<!-- Side Decoration -->
+<div class="absolute right-0 bottom-0 opacity-10 font-display text-[20rem] font-black leading-none pointer-events-none select-none italic text-primary overflow-hidden h-full flex items-end">
+                KINETIC
+            </div>
+</section>
+<!-- Disciplines Bento Grid -->
+<section class="py-32 px-8 max-w-screen-2xl mx-auto">
+<div class="mb-24 flex flex-col md:flex-row justify-between items-end gap-8">
+<div>
+<h2 class="font-display text-5xl md:text-7xl font-black uppercase tracking-tighter leading-none mb-4">СТОЛПЫ МАСТЕРСТВА</h2>
+<p class="text-secondary font-display text-xl tracking-widest uppercase font-bold italic">Пять граней совершенства</p>
+</div>
+<div class="h-px bg-outline-variant/30 flex-grow mx-12 hidden md:block"></div>
+<div class="text-right text-on-surface-variant font-body uppercase tracking-wider text-sm">
+                    Дисциплины, созданные для проверки пределов человеческих<br/>возможностей в любой среде и состоянии.
+                </div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4 h-full md:h-[800px]">
+<!-- Running -->
+<div class="md:col-span-8 bg-surface-container-high relative overflow-hidden group cursor-pointer kinetic-skew">
+<img alt="Бег" class="absolute inset-0 w-full h-full object-cover opacity-50 transition-transform duration-700 group-hover:scale-110" data-alt="Athletic runner silhouette sprinting on a high-tech track during twilight with neon light trails" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6-V17t5frcryKtUP7IoGUhoReHlB2S0aEKmJIJ-Su8Yd7_QiAvHI2oB2knrL_wq0UTdfcSS1CehhD1-V4nSb0LFpW7hCtFMpWNaQbJ35FO6inavEvW4Wv2tryqG2G2U-zaTTUKDhbOrKJc9euN4O8JKRKDCWMYxGrO9izR5p0mu1-3n4uX5qdwYfCN7nTYoGma5cVtvdvSbUsNOSH70kb_9qP6MqUZo-mw6J1s0BNbxo5bLUJ-b6tkZssGnGYXaJyDho306NWBSUq"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent"></div>
+<div class="relative h-full p-12 flex flex-col justify-end">
+<span class="material-symbols-outlined text-primary text-6xl mb-6">directions_run</span>
+<h3 class="font-display text-5xl font-black uppercase mb-4">Взрывной пульс</h3>
+<p class="text-on-surface-variant max-w-md">Взрывная скорость и техническая эффективность спринта. Прецизионное движение под экстремальным анаэробным стрессом.</p>
+</div>
+</div>
+<!-- Shooting -->
+<div class="md:col-span-4 bg-surface-container relative overflow-hidden group cursor-pointer">
+<div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent"></div>
+<div class="relative h-full p-12 flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-secondary text-5xl mb-6">target</span>
+<h3 class="font-display text-3xl font-black uppercase">Хирургическая точность</h3>
+</div>
+<p class="text-on-surface-variant">Переход от пиковой частоты сердечных сокращений к абсолютной неподвижности. Статическая точность без права на ошибку.</p>
+</div>
+</div>
+<!-- Swimming -->
+<div class="md:col-span-4 bg-surface-container-high relative overflow-hidden group cursor-pointer">
+<img alt="Плавание" class="absolute inset-0 w-full h-full object-cover opacity-30 transition-transform duration-700 group-hover:scale-110" data-alt="Close up of a swimmer breaking the surface of dark blue water with bubbles and high speed splash details" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtXojfBuFgg4QDxGH70NjAy6DD1T04LJQin-aybm1hi3B5h_mG7228FUGwLeyHnc5UAWLVM-zLyu6Hho5WG_XpCJskDyhPpzzzFfN-3AihROP0DTo9HIOi248OtRxRCazR9_C_1_9tz7EW-UyRnEjUIBt4pFyVsX1Q76JiRe8dtIEnO2HsxQYZmzY5b0N4CQAzgdB2QmNshX3QzzNpFO9ofxKMsT-dRT4Mq9dbfkItl-3QdUGB2HgB2uydB1bXln6z7ueP4yPWYred"/>
+<div class="relative h-full p-12 flex flex-col justify-end">
+<span class="material-symbols-outlined text-secondary text-5xl mb-6">waves</span>
+<h3 class="font-display text-3xl font-black uppercase">Гидро-выносливость</h3>
+</div>
+</div>
+<!-- Throwing / Skiing Combined Section -->
+<div class="md:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="bg-surface-container relative p-12 flex flex-col justify-between group cursor-pointer">
+<span class="material-symbols-outlined text-primary text-5xl">sports_handball</span>
+<div>
+<h3 class="font-display text-3xl font-black uppercase mb-2">Кинетическая мощь</h3>
+<p class="text-sm text-on-surface-variant">Динамическая передача силы через техничные дуги метания.</p>
+</div>
+</div>
+<div class="bg-surface-container-highest relative p-12 flex flex-col justify-between group cursor-pointer kinetic-skew-reverse">
+<span class="material-symbols-outlined text-primary-fixed text-5xl">downhill_skiing</span>
+<div>
+<h3 class="font-display text-3xl font-black uppercase mb-2">Ледяной темп</h3>
+<p class="text-sm text-on-surface-variant">Выживание на дистанции через суровую зимнюю топографию.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Events List -->
+<section class="py-32 bg-surface-container-low">
+<div class="max-w-screen-2xl mx-auto px-8">
+<div class="flex items-center gap-6 mb-16">
+<div class="w-2 h-16 bg-primary"></div>
+<h2 class="font-display text-6xl font-black uppercase tracking-tighter">Расписание арен</h2>
+</div>
+<div class="space-y-4">
+<!-- Event Row 1 -->
+<div class="group grid grid-cols-1 md:grid-cols-12 items-center p-8 bg-surface-container hover:bg-surface-container-highest transition-colors cursor-pointer">
+<div class="md:col-span-2 font-display text-4xl font-bold text-outline">
+                            24<span class="text-sm uppercase block">ОКТ 2024</span>
+</div>
+<div class="md:col-span-4 py-4 md:py-0">
+<h4 class="font-display text-2xl font-black uppercase">Чемпионат Мира</h4>
+<p class="text-on-surface-variant text-sm tracking-widest uppercase">Олимпийский тренировочный центр</p>
+</div>
+<div class="md:col-span-3 flex items-center gap-2 text-secondary font-bold uppercase tracking-widest text-sm">
+<span class="material-symbols-outlined text-sm">location_on</span> Колорадо-Спрингс, США
+                        </div>
+<div class="md:col-span-3 flex justify-end">
+<button class="bg-secondary/10 text-secondary border border-secondary/20 px-6 py-2 font-bold uppercase tracking-tighter hover:bg-secondary hover:text-surface transition-all">Регистрация</button>
+</div>
+</div>
+<!-- Event Row 2 -->
+<div class="group grid grid-cols-1 md:grid-cols-12 items-center p-8 bg-surface-container-high hover:bg-surface-container-highest transition-colors cursor-pointer">
+<div class="md:col-span-2 font-display text-4xl font-bold text-outline">
+                            12<span class="text-sm uppercase block">НОЯ 2024</span>
+</div>
+<div class="md:col-span-4 py-4 md:py-0">
+<h4 class="font-display text-2xl font-black uppercase">Европейский Квалификатор</h4>
+<p class="text-on-surface-variant text-sm tracking-widest uppercase">Nordic High Tech Arena</p>
+</div>
+<div class="md:col-span-3 flex items-center gap-2 text-secondary font-bold uppercase tracking-widest text-sm">
+<span class="material-symbols-outlined text-sm">location_on</span> Осло, Норвегия
+                        </div>
+<div class="md:col-span-3 flex justify-end">
+<button class="bg-secondary/10 text-secondary border border-secondary/20 px-6 py-2 font-bold uppercase tracking-tighter hover:bg-secondary hover:text-surface transition-all">Регистрация</button>
+</div>
+</div>
+<!-- Event Row 3 -->
+<div class="group grid grid-cols-1 md:grid-cols-12 items-center p-8 bg-surface-container hover:bg-surface-container-highest transition-colors cursor-pointer">
+<div class="md:col-span-2 font-display text-4xl font-bold text-outline">
+                            05<span class="text-sm uppercase block">ДЕК 2024</span>
+</div>
+<div class="md:col-span-4 py-4 md:py-0">
+<h4 class="font-display text-2xl font-black uppercase">Зимние Испытания</h4>
+<p class="text-on-surface-variant text-sm tracking-widest uppercase">Центральный хаб федерации</p>
+</div>
+<div class="md:col-span-3 flex items-center gap-2 text-secondary font-bold uppercase tracking-widest text-sm">
+<span class="material-symbols-outlined text-sm">location_on</span> Мюнхен, Германия
+                        </div>
+<div class="md:col-span-3 flex justify-end">
+<button class="bg-secondary/10 text-secondary border border-secondary/20 px-6 py-2 font-bold uppercase tracking-tighter hover:bg-secondary hover:text-surface transition-all">Регистрация</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Coaches Section -->
+<section class="py-32 overflow-hidden px-8">
+<div class="max-w-screen-2xl mx-auto">
+<div class="text-center mb-24">
+<h2 class="font-display text-6xl md:text-8xl font-black uppercase italic mb-4">Ведущие архитекторы</h2>
+<p class="text-primary tracking-[0.4em] font-bold uppercase">Мастера кинетического потока</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+<!-- Coach 1 -->
+<div class="relative group">
+<div class="aspect-[3/4] overflow-hidden rounded-lg bg-surface-container-highest relative">
+<img alt="Тренер Арис" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Rugged professional athletic coach with short hair wearing techwear looking intensely into camera, high contrast portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-e-IVy7pYItkZjaIMXkR7mJ-ZQkzPUOCVXKJ-pRqEvbiS3_mP-gUaafDsho9p0qWW1yX8JIbJdHAqUEV76_s-kEV7n3LXKkgrhR1OnCdtL2zoPV3kVZr2hoGoPIc4QQgrV9LAmbEsj6EvSG2yKZ9j4mZKgwr3dvyywq2coxKXpGwX-U6YMWvT93e7Wh-OnUxBgm6eoaOWmAUu_Onw4Cf-FfEBty9CAddPaqXys2tAId--MPXkYYKUu4quNo8DmayCW1cIOKusIuXG"/>
+<div class="absolute bottom-0 left-0 w-full p-8 bg-gradient-to-t from-surface via-surface/40 to-transparent">
+<h5 class="font-display text-3xl font-black uppercase mb-1">Маркус Арис</h5>
+<p class="text-secondary font-bold tracking-widest text-xs uppercase mb-4 italic">3-х кратный чемпион мира</p>
+<div class="h-1 w-0 group-hover:w-full bg-primary transition-all duration-500"></div>
+</div>
+</div>
+<div class="mt-6 font-body text-on-surface-variant text-sm leading-relaxed uppercase tracking-wider">
+                            Эксперт в переходах баллистической стрельбы и моделировании высокогорной выносливости.
+                        </div>
+</div>
+<!-- Coach 2 -->
+<div class="relative group md:translate-y-24">
+<div class="aspect-[3/4] overflow-hidden rounded-lg bg-surface-container-highest relative">
+<img alt="Тренер Елена" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Strong female athlete coach with ponytail in athletic gear, intense focus, dramatic overhead lighting in a dark gym setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4KoJyLK0VVsTYmV1afNcCElZkGJ34-IY9rRBfoZ4mRaCpr7fLYYzBpu0PDQjsIUQ7egZ4ufLOAlHbz0udNyaQdzmLa1V_NW9hMACZBpdNkADdEaOrHF6hzFgggSz-5ClIcf7d1OWKpHppBv4r3lPiWUMt1Q2-z5x_gHtp3zrUAQErF_T9TweY0NA5dZE2ybNiNpV8Z_3EANgFpyDeUZTdngMrOtxI_Sn9juUppVzOOt3VALxRTDtD868Po-lXyfYM85vTwk8oqoZG"/>
+<div class="absolute bottom-0 left-0 w-full p-8 bg-gradient-to-t from-surface via-surface/40 to-transparent">
+<h5 class="font-display text-3xl font-black uppercase mb-1">Елена Волкова</h5>
+<p class="text-secondary font-bold tracking-widest text-xs uppercase mb-4 italic">Серебряный призер ОИ</p>
+<div class="h-1 w-0 group-hover:w-full bg-primary transition-all duration-500"></div>
+</div>
+</div>
+<div class="mt-6 font-body text-on-surface-variant text-sm leading-relaxed uppercase tracking-wider">
+                            Специализация на гидродинамической эффективности и управлении пороговой мощностью.
+                        </div>
+</div>
+<!-- Coach 3 -->
+<div class="relative group">
+<div class="aspect-[3/4] overflow-hidden rounded-lg bg-surface-container-highest relative">
+<img alt="Тренер Джакс" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Mature experienced coach with beard and athletic jacket standing in front of a stadium, direct gaze, cinematic depth of field" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCp2cE0o-HGcKGHx8H_IhfbA8IbRWUHgPNt8wx3nXTfR8cOWl_88U-uzK3ue7bkConUbvCuAyGeIR0qhUpCv2Saze_-uOsIfy_lNCrdd_QZ5A0Qhy_0cUrZnmaQUESsZsd5GuRbDO6qrR27eMzEYzFbMjmwsV3iffIZbkQm3CKAag3h0pFlzFW5qc3O4oSeUGWKcmbpj37hldSopnE726Tg_cScVqfcMY8gOD-l_YOHKOtZAIc8yqDBakpRwibZaNaCuEmRsfIOS_Xl"/>
+<div class="absolute bottom-0 left-0 w-full p-8 bg-gradient-to-t from-surface via-surface/40 to-transparent">
+<h5 class="font-display text-3xl font-black uppercase mb-1">Джакс Торн</h5>
+<p class="text-secondary font-bold tracking-widest text-xs uppercase mb-4 italic">Глава спортивной науки</p>
+<div class="h-1 w-0 group-hover:w-full bg-primary transition-all duration-500"></div>
+</div>
+</div>
+<div class="mt-6 font-body text-on-surface-variant text-sm leading-relaxed uppercase tracking-wider">
+                            Архитектор методологии кинетической точности и тренировки неврологических рефлексов.
+                        </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Onboarding Section -->
+<section class="py-32 bg-surface">
+<div class="max-w-screen-2xl mx-auto px-8">
+<div class="bg-surface-container-low p-12 md:p-24 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-1/3 h-full bg-primary/5 -skew-x-12 translate-x-20"></div>
+<div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+<div>
+<h2 class="font-display text-6xl font-black uppercase italic leading-none mb-8">Начать<br/>подготовку</h2>
+<p class="text-on-surface-variant text-xl mb-12">Путь к становлению атлета-многоборца требует системной дисциплины. Следуйте протоколу для начала восхождения.</p>
+<div class="space-y-12">
+<div class="flex gap-8 group">
+<div class="font-display text-5xl font-black text-outline/30 group-hover:text-primary transition-colors">01</div>
+<div>
+<h6 class="font-display text-2xl font-black uppercase mb-2">Найти клуб</h6>
+<p class="text-on-surface-variant">Найдите сертифицированный филиал Федерации на вашей территории для получения профессионального руководства.</p>
+</div>
+</div>
+<div class="flex gap-8 group">
+<div class="font-display text-5xl font-black text-outline/30 group-hover:text-primary transition-colors">02</div>
+<div>
+<h6 class="font-display text-2xl font-black uppercase mb-2">Получить снаряжение</h6>
+<p class="text-on-surface-variant">Приобретите высокотехнологичную экипировку, разработанную для максимальной скорости перехода между дисциплинами.</p>
+</div>
+</div>
+<div class="flex gap-8 group">
+<div class="font-display text-5xl font-black text-outline/30 group-hover:text-primary transition-colors">03</div>
+<div>
+<h6 class="font-display text-2xl font-black uppercase mb-2">Пройти отбор</h6>
+<p class="text-on-surface-variant">Пройдите региональный модуль оценки, чтобы установить свои базовые кинетические показатели.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="relative">
+<div class="aspect-square bg-surface-container-highest flex items-center justify-center border-b-8 border-secondary p-12">
+<div class="text-center">
+<span class="material-symbols-outlined text-8xl text-secondary mb-8" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<h4 class="font-display text-3xl font-black uppercase mb-4">Элитный статус ждет</h4>
+<p class="text-on-surface-variant mb-8">Начните свой путь сегодня и получите доступ к глобальному дашборду атлетов и системе ранжирования.</p>
+<button class="w-full bg-primary text-on-primary py-4 font-bold uppercase tracking-widest hover:bg-primary-dim transition-colors">Инициализировать регистрацию</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Newsletter / Contact CTA -->
+<section class="py-32 border-t border-outline-variant/10">
+<div class="max-w-4xl mx-auto px-8 text-center">
+<h3 class="font-display text-4xl font-black uppercase mb-8">Синхронизируй данные</h3>
+<p class="text-on-surface-variant mb-12">Получайте еженедельные обновления технических регламентов, брифинги событий и результаты исследований производительности прямо на ваш терминал.</p>
+<form class="flex flex-col md:flex-row gap-4">
+<input class="flex-grow bg-surface-container-highest border-0 border-b-2 border-outline-variant focus:ring-0 focus:border-secondary transition-all font-label tracking-widest uppercase text-on-surface p-4" placeholder="ВАШ@ТЕРМИНАЛ.РФ" type="email"/>
+<button class="bg-secondary text-on-secondary-fixed px-12 py-4 font-bold uppercase tracking-widest hover:bg-secondary-dim transition-colors" type="submit">Передать</button>
+</form>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-zinc-800/50 bg-zinc-950">
+<div class="flex flex-col md:flex-row justify-between items-center gap-8 py-12 px-8 max-w-screen-2xl mx-auto">
+<div class="text-xl font-black text-white font-['Space_Grotesk'] uppercase">
+                ФЕДЕРАЦИЯ ПОЛИАТЛОНА
+            </div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="text-zinc-500 hover:text-red-500 transition-colors font-['Manrope'] text-sm tracking-widest uppercase" href="#">Протокол конфиденциальности</a>
+<a class="text-zinc-500 hover:text-red-500 transition-colors font-['Manrope'] text-sm tracking-widest uppercase" href="#">Технический регламент</a>
+<a class="text-zinc-500 hover:text-red-500 transition-colors font-['Manrope'] text-sm tracking-widest uppercase" href="#">Антидопинг</a>
+<a class="text-zinc-500 hover:text-red-500 transition-colors font-['Manrope'] text-sm tracking-widest uppercase" href="#">Пресс-кит</a>
+</div>
+<div class="flex gap-6">
+<a class="text-zinc-400 hover:text-secondary" href="#"><span class="material-symbols-outlined">share</span></a>
+<a class="text-zinc-400 hover:text-secondary" href="#"><span class="material-symbols-outlined">hub</span></a>
+<a class="text-zinc-400 hover:text-secondary" href="#"><span class="material-symbols-outlined">monitoring</span></a>
+</div>
+</div>
+<div class="py-6 border-t border-zinc-900/50 text-center">
+<p class="text-zinc-500 font-['Manrope'] text-[10px] tracking-widest uppercase">
+                © 2024 ФЕДЕРАЦИЯ ПОЛИАТЛОНА. КИНЕТИЧЕСКАЯ ТОЧНОСТЬ ОБЕСПЕЧЕНА.
+            </p>
+</div>
+</footer>
+</body></html>
